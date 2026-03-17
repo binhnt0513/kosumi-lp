@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>KOSUMI JSC | Xây Dựng Công Nghiệp & Chế Tạo Kết Cấu Thép</title>
+  <meta name="description" content="Công ty Cổ phần KOSUMI chuyên gia công kết cấu thép, chế tạo thiết bị cơ khí hạng nặng và thi công công trình công nghiệp đạt chuẩn quốc tế.">
+  <meta name="keywords" content="Kosumi, kết cấu thép, gia công cơ khí, xây dựng công nghiệp, thiết bị nâng hạ, nhà xưởng, gia công kim loại">
+  <meta name="author" content="KOSUMI JSC">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class', // Bật tính năng Dark Mode theo Class
+      theme: {
+        extend: {
+          colors: {
+            copper: '#C08457',
+            copperlight: '#d69e73',
+            dark: '#1A1A1A',
+            darker: '#121212',
+            card: '#242424'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Montserrat', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    .bg-overlay { background: linear-gradient(rgba(18, 18, 18, 0.85), rgba(26, 26, 26, 0.7)); }
+
+    /* Hiệu ứng Nút bấm màu Đồng thích ứng Dark/Light */
+    .copper-btn { position: relative; overflow: hidden; z-index: 1; transition: all 0.3s ease; }
+    .copper-btn::before { content: ""; position: absolute; bottom: 0; left: 0; width: 0%; height: 100%; transition: all .4s cubic-bezier(0.25, 0.8, 0.25, 1); z-index: -1; background-color: #1A1A1A; }
+    .dark .copper-btn::before { background-color: #ffffff; }
+    .copper-btn:hover::before { width: 100%; }
+    .copper-btn:hover { color: #C08457; border-color: #1A1A1A; }
+    .dark .copper-btn:hover { color: #121212; border-color: #ffffff; }
+
+    .copper-border-hover { transition: all 0.3s ease; border: 1px solid transparent; }
+    .copper-border-hover:hover { border-color: #C08457; box-shadow: 0 10px 30px -10px rgba(192, 132, 87, 0.2); transform: translateY(-5px); }
+
+    .service-img img { transition: transform 0.5s ease; }
+    .service-card:hover .service-img img { transform: scale(1.1); }
+
+    .dropdown-menu { opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; }
+    .group:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+  </style>
+</head>
+<body class="font-sans antialiased bg-gray-50 text-gray-800 dark:bg-darker dark:text-gray-300 overflow-x-hidden selection:bg-copper selection:text-white transition-colors duration-300 relative">
+
+<div class="bg-white dark:bg-darker text-gray-500 dark:text-gray-400 text-xs py-2 hidden lg:block border-b border-gray-200 dark:border-gray-800 transition-colors duration-300">
+  <div class="container mx-auto px-6 flex justify-between items-center">
+    <div class="flex space-x-6">
+      <span><i class="fa-regular fa-clock text-copper mr-2"></i> <span data-i18n="top_time">Thứ 2 - Thứ 7: 8:00 - 17:00</span></span>
+      <span><i class="fa-solid fa-envelope text-copper mr-2"></i> kosumijsc@gmail.com</span>
+    </div>
+    <div class="flex space-x-6">
+      <span><i class="fa-solid fa-location-dot text-copper mr-2"></i> <span data-i18n="top_address">57A/15/160 Vũ Hựu, TP. Hải Dương</span></span>
+      <div class="flex space-x-4 text-gray-400 dark:text-gray-500">
+        <a href="#" class="hover:text-copper dark:hover:text-copper transition"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" class="hover:text-copper dark:hover:text-copper transition"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="bg-white dark:bg-dark sticky top-0 z-50 shadow-md dark:shadow-xl border-b border-gray-200 dark:border-gray-800 transition-colors duration-300 relative">
+  <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+    <div class="font-heading text-3xl font-bold tracking-widest text-dark dark:text-white flex items-center gap-1 cursor-pointer" onclick="window.scrollTo(0,0)">
+      KOSUMI<span class="text-copper text-sm uppercase tracking-normal ml-1 mt-2">JSC</span>
+    </div>
+
+    <div class="flex items-center gap-2 lg:gap-6">
+      <nav class="hidden md:flex space-x-5 lg:space-x-8 font-heading text-[13px] lg:text-sm font-bold text-gray-600 dark:text-gray-300 uppercase tracking-widest items-center">
+        <a href="#about" class="hover:text-copper dark:hover:text-copper transition" data-i18n="nav_about">Giới thiệu</a>
+        <a href="#services" class="hover:text-copper dark:hover:text-copper transition" data-i18n="nav_services">Dịch vụ</a>
+        <a href="#team" class="hover:text-copper dark:hover:text-copper transition" data-i18n="nav_team">Đội ngũ</a>
+        <a href="#gallery" class="hover:text-copper dark:hover:text-copper transition" data-i18n="nav_gallery">Dự án</a>
+        <a href="#equipment" class="hover:text-copper dark:hover:text-copper transition" data-i18n="nav_equipment">Máy móc</a>
+      </nav>
+
+      <a href="#contact-us" class="hidden md:flex bg-copper text-white dark:text-dark px-5 py-2.5 font-bold font-heading uppercase text-xs tracking-widest copper-btn items-center border border-copper">
+        <span data-i18n="nav_quote">Nhận Báo Giá</span> <i class="fa-solid fa-arrow-right ml-2"></i>
+      </a>
+
+      <div class="flex items-center border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-card rounded-sm px-2 py-1 ml-2 transition-colors duration-300">
+        <button id="theme-toggle" class="px-3 py-1.5 text-gray-500 hover:text-copper dark:text-copper dark:hover:text-white transition focus:outline-none" title="Sáng/Tối">
+          <i id="theme-toggle-dark-icon" class="fa-solid fa-moon hidden dark:block"></i>
+          <i id="theme-toggle-light-icon" class="fa-solid fa-sun block dark:hidden"></i>
+        </button>
+
+        <span class="w-px h-4 bg-gray-300 dark:bg-gray-600 mx-1"></span>
+
+        <div class="relative group cursor-pointer z-50">
+          <div class="flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-copper transition">
+            <i class="fa-solid fa-globe"></i>
+            <span id="current-lang-display" class="ml-1">VI</span>
+          </div>
+          <div class="dropdown-menu absolute right-0 mt-3 w-28 bg-white dark:bg-card border border-gray-200 dark:border-gray-700 shadow-2xl rounded-sm overflow-hidden z-50">
+            <ul class="text-xs font-bold text-gray-600 dark:text-gray-300 font-heading">
+              <li>
+                <button onclick="setLang('vi')" class="w-full text-left px-4 py-3 hover:bg-gray-50 hover:text-copper dark:hover:bg-dark dark:hover:text-copper transition flex items-center gap-2.5 border-b border-gray-100 dark:border-gray-800">
+                  <img src="https://flagcdn.com/vn.svg" alt="Vietnam" class="w-4 h-3 object-cover rounded-[2px] shadow-sm"> VI
+                </button>
+              </li>
+              <li>
+                <button onclick="setLang('en')" class="w-full text-left px-4 py-3 hover:bg-gray-50 hover:text-copper dark:hover:bg-dark dark:hover:text-copper transition flex items-center gap-2.5 border-b border-gray-100 dark:border-gray-800">
+                  <img src="https://flagcdn.com/gb.svg" alt="English" class="w-4 h-3 object-cover rounded-[2px] shadow-sm"> EN
+                </button>
+              </li>
+              <li>
+                <button onclick="setLang('ja')" class="w-full text-left px-4 py-3 hover:bg-gray-50 hover:text-copper dark:hover:bg-dark dark:hover:text-copper transition flex items-center gap-2.5">
+                  <img src="https://flagcdn.com/jp.svg" alt="Japan" class="w-4 h-3 object-cover rounded-[2px] shadow-sm"> JP
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <button id="mobile-btn" class="md:hidden text-copper text-2xl focus:outline-none ml-2"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white dark:bg-darker text-gray-800 dark:text-white shadow-xl border-t border-gray-200 dark:border-gray-800 transition-colors duration-300">
+    <div class="flex justify-center space-x-6 py-4 bg-gray-50 dark:bg-dark border-b border-gray-200 dark:border-gray-800">
+      <button onclick="setLang('vi')" id="mob-lang-vi" class="mobile-lang-btn text-copper font-bold flex items-center gap-2">
+        <img src="https://flagcdn.com/vn.svg" class="w-4 h-3 object-cover rounded-[2px] shadow-sm"> VI
+      </button>
+      <button onclick="setLang('en')" id="mob-lang-en" class="mobile-lang-btn text-gray-400 hover:text-dark dark:hover:text-white font-bold flex items-center gap-2">
+        <img src="https://flagcdn.com/gb.svg" class="w-4 h-3 object-cover rounded-[2px] shadow-sm"> EN
+      </button>
+      <button onclick="setLang('ja')" id="mob-lang-ja" class="mobile-lang-btn text-gray-400 hover:text-dark dark:hover:text-white font-bold flex items-center gap-2">
+        <img src="https://flagcdn.com/jp.svg" class="w-4 h-3 object-cover rounded-[2px] shadow-sm"> JP
+      </button>
+    </div>
+    <nav class="flex flex-col font-heading text-sm font-semibold uppercase tracking-widest">
+      <a href="#about" class="mobile-link block px-6 py-4 border-b border-gray-100 dark:border-gray-800 hover:text-copper" data-i18n="nav_about">Giới thiệu</a>
+      <a href="#services" class="mobile-link block px-6 py-4 border-b border-gray-100 dark:border-gray-800 hover:text-copper" data-i18n="nav_services">Dịch vụ</a>
+      <a href="#team" class="mobile-link block px-6 py-4 border-b border-gray-100 dark:border-gray-800 hover:text-copper" data-i18n="nav_team">Đội ngũ</a>
+      <a href="#gallery" class="mobile-link block px-6 py-4 border-b border-gray-100 dark:border-gray-800 hover:text-copper" data-i18n="nav_gallery">Dự án</a>
+      <a href="#equipment" class="mobile-link block px-6 py-4 border-b border-gray-100 dark:border-gray-800 hover:text-copper" data-i18n="nav_equipment">Máy móc</a>
+      <a href="#contact-us" class="mobile-link block px-6 py-4 bg-copper text-white dark:text-dark font-bold hover:bg-dark dark:hover:bg-white transition" data-i18n="nav_quote">Nhận Báo Giá</a>
+    </nav>
+  </div>
+</header>
+
+<section class="relative h-screen flex items-center justify-center bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1920&q=80');">
+  <div class="absolute inset-0 bg-overlay"></div>
+  <div class="relative z-10 container mx-auto px-6 text-center" data-aos="fade-up" data-aos-duration="1000">
+    <p class="font-heading text-sm md:text-base font-medium text-gray-300 tracking-widest mb-4 uppercase" data-i18n="hero_sub">Giải Pháp Cơ Khí & Xây Dựng Toàn Diện</p>
+    <h1 class="font-heading text-4xl md:text-6xl lg:text-7xl font-black mb-6 uppercase leading-tight text-copper drop-shadow-lg" data-i18n="hero_title">
+      KỸ THUẬT TIÊN TIẾN <br>& GIA CÔNG CƠ KHÍ
+    </h1>
+    <p class="text-sm md:text-lg mb-10 max-w-2xl mx-auto font-light text-gray-300 tracking-wide" data-i18n="hero_desc">Mô hình xây dựng và cơ khí hoàn chỉnh, đáp ứng tiêu chuẩn khắt khe nhất.</p>
+
+    <a href="#contact-us" class="inline-block bg-copper text-white dark:text-dark font-heading font-bold py-4 px-8 uppercase tracking-widest copper-btn border border-copper text-sm shadow-xl">
+      <span data-i18n="hero_btn">Khám Phá Năng Lực</span>
+    </a>
+  </div>
+</section>
+
+<section id="about" class="py-24 bg-white dark:bg-darker transition-colors duration-300">
+  <div class="container mx-auto px-6">
+    <div class="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
+      <div class="w-full lg:w-1/2 relative" data-aos="fade-right">
+        <img src="./assets/img/about.avif" alt="Nhà xưởng Kosumi" loading="lazy" class="w-full h-[500px] object-cover shadow-2xl">
+        <div class="absolute -bottom-10 -right-4 md:-right-10 bg-copper p-8 md:p-12 text-center shadow-2xl border-4 border-white dark:border-darker transition-colors duration-300">
+          <h4 class="font-heading text-5xl md:text-6xl font-black text-white mb-2 tracking-tighter">1.200<span class="text-3xl">m²</span></h4>
+          <p class="font-heading uppercase font-bold text-white dark:text-dark tracking-widest text-sm md:text-base" data-i18n="about_area">DIỆN TÍCH NHÀ XƯỞNG</p>
+        </div>
+      </div>
+
+      <div class="w-full lg:w-1/2 mt-16 lg:mt-0" data-aos="fade-left">
+        <h2 class="font-heading text-gray-500 font-medium uppercase tracking-widest text-xs mb-2" data-i18n="about_tag">VỀ CHÚNG TÔI</h2>
+        <h3 class="font-heading text-4xl lg:text-5xl font-bold text-dark dark:text-copper mb-8 uppercase transition-colors" data-i18n="about_title">Giới Thiệu</h3>
+        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm leading-relaxed text-justify transition-colors" data-i18n="about_desc">
+          Công ty cổ phần Kosumi được thành lập để đáp ứng các tiêu chuẩn kiến trúc hiện đại, tập trung vào chế tạo kim loại và kỹ thuật xây dựng công nghiệp.
+        </p>
+        <p class="text-gray-600 dark:text-gray-400 mb-8 text-sm leading-relaxed text-justify transition-colors" data-i18n="about_desc2">
+          Với nhà xưởng rộng rãi và hệ thống máy móc tân tiến tại Hải Phòng, chúng tôi mang đến những vật liệu chất lượng nhất, được truyền cảm hứng bởi kim loại, bền bỉ và tự nhiên.
+        </p>
+        <a href="#services" class="inline-block bg-transparent border border-copper text-copper font-heading font-bold py-3 px-8 uppercase tracking-widest hover:bg-copper hover:text-white dark:hover:text-dark transition duration-300 text-xs">
+          <span data-i18n="about_btn">Tìm Hiểu Thêm</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="py-24 bg-gray-50 dark:bg-dark transition-colors duration-300">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <h2 class="font-heading text-gray-500 font-medium uppercase tracking-widest text-xs mb-2" data-i18n="sv_tag">DỊCH VỤ</h2>
+      <h3 class="font-heading text-3xl lg:text-4xl font-bold text-copper uppercase tracking-wide" data-i18n="sv_title">Lĩnh Vực Hoạt Động</h3>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="bg-white dark:bg-card border-t-4 border-copper p-10 text-center shadow-lg hover:shadow-2xl transition-all duration-300 group" data-aos="fade-up" data-aos-delay="100">
+        <i class="fa-solid fa-cubes text-5xl text-dark dark:text-white group-hover:text-copper transition duration-300 mb-6"></i>
+        <h4 class="font-heading text-xl font-bold text-dark dark:text-white mb-4 uppercase transition-colors" data-i18n="sv_1_title">Cấu Kiện Kim Loại</h4>
+        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed transition-colors" data-i18n="sv_1_desc">Hệ thống kết cấu tiên tiến, khung module, và các giải pháp hàng rào bảo vệ an toàn.</p>
+      </div>
+
+      <div class="bg-white dark:bg-card border-t-4 border-copper p-10 text-center shadow-lg hover:shadow-2xl transition-all duration-300 group" data-aos="fade-up" data-aos-delay="200">
+        <i class="fa-solid fa-screwdriver-wrench text-5xl text-dark dark:text-white group-hover:text-copper transition duration-300 mb-6"></i>
+        <h4 class="font-heading text-xl font-bold text-dark dark:text-white mb-4 uppercase transition-colors" data-i18n="sv_2_title">Chế Tạo & Cơ Khí</h4>
+        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed transition-colors" data-i18n="sv_2_desc">Gia công thiết bị công nghiệp nặng (phay, tiện, khoan) và máy móc cấp chuyên gia.</p>
+      </div>
+
+      <div class="bg-white dark:bg-card border-t-4 border-copper p-10 text-center shadow-lg hover:shadow-2xl transition-all duration-300 group" data-aos="fade-up" data-aos-delay="300">
+        <i class="fa-solid fa-industry text-5xl text-dark dark:text-white group-hover:text-copper transition duration-300 mb-6"></i>
+        <h4 class="font-heading text-xl font-bold text-dark dark:text-white mb-4 uppercase transition-colors" data-i18n="sv_3_title">Xây Dựng & Lắp Đặt</h4>
+        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed transition-colors" data-i18n="sv_3_desc">Phát triển nhà máy công nghiệp phức hợp, lắp đặt kết cấu quy mô lớn, và quản lý dự án.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="team" class="py-24 bg-white dark:bg-darker transition-colors duration-300">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <h2 class="font-heading text-gray-500 font-medium uppercase tracking-widest text-xs mb-2" data-i18n="team_tag">ĐỘI NGŨ</h2>
+      <h3 class="font-heading text-3xl lg:text-4xl font-bold text-dark dark:text-copper uppercase tracking-wide transition-colors" data-i18n="team_title">Nhân Sự Nòng Cốt</h3>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="bg-gray-50 dark:bg-card border border-gray-200 dark:border-gray-800 copper-border-hover p-4 text-center transition-colors duration-300" data-aos="fade-up" data-aos-delay="100">
+        <img src="./assets/img/staff_1.jpg" loading="lazy" alt="Director" class="w-full h-48 object-cover mb-4 filter grayscale hover:grayscale-0 transition">
+        <p class="font-heading text-copper text-xs font-bold uppercase tracking-widest mb-1" data-i18n="team_role_1">TỔNG GIÁM ĐỐC</p>
+        <h4 class="text-dark dark:text-white text-sm font-bold uppercase mb-4 transition-colors">Hà Anh Minh</h4>
+        <div class="w-full h-[1px] bg-gray-200 dark:bg-gray-800 mb-4 transition-colors"></div>
+        <a href="#contact-us" class="text-xs text-gray-500 dark:text-gray-400 hover:text-copper dark:hover:text-copper uppercase font-bold tracking-widest transition-colors" data-i18n="btn_connect">Kết Nối</a>
+      </div>
+
+      <div class="bg-gray-50 dark:bg-card border border-gray-200 dark:border-gray-800 copper-border-hover p-4 text-center transition-colors duration-300" data-aos="fade-up" data-aos-delay="200">
+        <img src="./assets/img/staff_1.jpg" loading="lazy" alt="Sales" class="w-full h-48 object-cover mb-4 filter grayscale hover:grayscale-0 transition">
+        <p class="font-heading text-copper text-xs font-bold uppercase tracking-widest mb-1" data-i18n="team_role_2">GĐ KINH DOANH</p>
+        <h4 class="text-dark dark:text-white text-sm font-bold uppercase mb-4 transition-colors">Vũ Đức Hiệp</h4>
+        <div class="w-full h-[1px] bg-gray-200 dark:bg-gray-800 mb-4 transition-colors"></div>
+        <a href="#contact-us" class="text-xs text-gray-500 dark:text-gray-400 hover:text-copper uppercase font-bold tracking-widest transition-colors" data-i18n="btn_connect">Kết Nối</a>
+      </div>
+
+      <div class="bg-gray-50 dark:bg-card border border-gray-200 dark:border-gray-800 copper-border-hover p-4 text-center transition-colors duration-300" data-aos="fade-up" data-aos-delay="300">
+        <img src="./assets/img/staff_3.jpg" loading="lazy" alt="Production" class="w-full h-48 object-cover mb-4 filter grayscale hover:grayscale-0 transition">
+        <p class="font-heading text-copper text-xs font-bold uppercase tracking-widest mb-1" data-i18n="team_role_3">GĐ SẢN XUẤT</p>
+        <h4 class="text-dark dark:text-white text-sm font-bold uppercase mb-4 transition-colors">Nguyễn Đình Hà</h4>
+        <div class="w-full h-[1px] bg-gray-200 dark:bg-gray-800 mb-4 transition-colors"></div>
+        <a href="#contact-us" class="text-xs text-gray-500 dark:text-gray-400 hover:text-copper uppercase font-bold tracking-widest transition-colors" data-i18n="btn_connect">Kết Nối</a>
+      </div>
+
+      <div class="bg-copper p-6 text-center flex flex-col justify-center items-center shadow-lg transform scale-105 z-10" data-aos="fade-up" data-aos-delay="400">
+        <h4 class="font-heading text-sm text-white dark:text-dark font-black uppercase tracking-widest mb-2 transition-colors" data-i18n="team_box_title">LỰC LƯỢNG TINH NHUỆ</h4>
+        <p class="font-heading text-4xl font-black text-white mb-2">19+</p>
+        <p class="text-white dark:text-dark text-xs uppercase font-bold tracking-widest leading-relaxed transition-colors" data-i18n="team_box_desc">CHUYÊN GIA & KỸ SƯ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="py-24 bg-gray-50 dark:bg-dark transition-colors duration-300">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <h2 class="font-heading text-gray-500 font-medium uppercase tracking-widest text-xs mb-2" data-i18n="gal_tag">GALLERY</h2>
+      <h3 class="font-heading text-3xl lg:text-4xl font-bold text-copper uppercase tracking-wide" data-i18n="gal_title">Dự Án Tiêu Biểu</h3>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="relative group border border-gray-200 dark:border-gray-700 p-2 bg-white dark:bg-card hover:border-copper transition duration-300" data-aos="fade-up" data-aos-delay="100">
+        <div class="relative overflow-hidden h-64">
+          <img src="./assets/img/prod_1.png" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-80 dark:opacity-60 group-hover:opacity-100">
+          <div class="absolute inset-0 flex flex-col justify-center items-center text-copper pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity">
+            <i class="fa-solid fa-wand-magic-sparkles text-3xl mb-2"></i>
+          </div>
+        </div>
+        <div class="p-4 text-center">
+          <h4 class="font-heading text-dark dark:text-gray-300 text-sm font-bold uppercase tracking-widest transition-colors" data-i18n="gal_1">Tấm Trang Trí</h4>
+        </div>
+      </div>
+
+      <div class="relative group border border-gray-200 dark:border-gray-700 p-2 bg-white dark:bg-card hover:border-copper transition duration-300" data-aos="fade-up" data-aos-delay="200">
+        <div class="relative overflow-hidden h-64">
+          <img src="./assets/img/prod_2.png" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-80 dark:opacity-60 group-hover:opacity-100">
+          <div class="absolute inset-0 flex flex-col justify-center items-center text-copper pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity">
+            <i class="fa-solid fa-building text-3xl mb-2"></i>
+          </div>
+        </div>
+        <div class="p-4 text-center">
+          <h4 class="font-heading text-dark dark:text-gray-300 text-sm font-bold uppercase tracking-widest transition-colors" data-i18n="gal_2">Mái Thang Cuốn</h4>
+        </div>
+      </div>
+
+      <div class="relative group border border-gray-200 dark:border-gray-700 p-2 bg-white dark:bg-card hover:border-copper transition duration-300" data-aos="fade-up" data-aos-delay="300">
+        <div class="relative overflow-hidden h-64">
+          <img src="./assets/img/prod_3.png" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-80 dark:opacity-60 group-hover:opacity-100">
+          <div class="absolute inset-0 flex flex-col justify-center items-center text-copper pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity">
+            <i class="fa-solid fa-ruler-combined text-3xl mb-2"></i>
+          </div>
+        </div>
+        <div class="p-4 text-center">
+          <h4 class="font-heading text-dark dark:text-gray-300 text-sm font-bold uppercase tracking-widest transition-colors" data-i18n="gal_3">Lan Can Kính</h4>
+        </div>
+      </div>
+
+      <div class="relative group border border-gray-200 dark:border-gray-700 p-2 bg-white dark:bg-card hover:border-copper transition duration-300" data-aos="fade-up" data-aos-delay="400">
+        <div class="relative overflow-hidden h-64">
+          <img src="./assets/img/prod_4.png" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-80 dark:opacity-60 group-hover:opacity-100">
+          <div class="absolute inset-0 flex flex-col justify-center items-center text-copper pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity">
+            <i class="fa-solid fa-industry text-3xl mb-2"></i>
+          </div>
+        </div>
+        <div class="p-4 text-center">
+          <h4 class="font-heading text-dark dark:text-gray-300 text-sm font-bold uppercase tracking-widest transition-colors" data-i18n="gal_4">Kết Cấu Thép Nhà Xưởng</h4>
+        </div>
+      </div>
+
+      <div class="relative group border border-gray-200 dark:border-gray-700 p-2 bg-white dark:bg-card hover:border-copper transition duration-300" data-aos="fade-up" data-aos-delay="500">
+        <div class="relative overflow-hidden h-64">
+          <img src="./assets/img/prod_5.png" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-80 dark:opacity-60 group-hover:opacity-100">
+          <div class="absolute inset-0 flex flex-col justify-center items-center text-copper pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity">
+            <i class="fa-solid fa-truck-fast text-3xl mb-2"></i>
+          </div>
+        </div>
+        <div class="p-4 text-center">
+          <h4 class="font-heading text-dark dark:text-gray-300 text-sm font-bold uppercase tracking-widest transition-colors" data-i18n="gal_5">Hệ Thống Cầu Trục</h4>
+        </div>
+      </div>
+
+      <div class="relative group border border-gray-200 dark:border-gray-700 p-2 bg-white dark:bg-card hover:border-copper transition duration-300" data-aos="fade-up" data-aos-delay="600">
+        <div class="relative overflow-hidden h-64">
+          <img src="./assets/img/prod_6.avif" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-80 dark:opacity-60 group-hover:opacity-100">
+          <div class="absolute inset-0 flex flex-col justify-center items-center text-copper pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity">
+            <i class="fa-solid fa-helmet-safety text-3xl mb-2"></i>
+          </div>
+        </div>
+        <div class="p-4 text-center">
+          <h4 class="font-heading text-dark dark:text-gray-300 text-sm font-bold uppercase tracking-widest transition-colors" data-i18n="gal_6">Lắp Đặt Công Trình</h4>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-12" data-aos="fade-up">
+      <a href="#contact-us" class="inline-block bg-transparent border border-copper text-copper font-heading font-bold py-3 px-8 uppercase tracking-widest hover:bg-copper hover:text-white dark:hover:text-dark transition duration-300 text-xs">
+        <span data-i18n="gal_btn">Tư Vấn Dự Án</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="equipment" class="py-24 bg-white dark:bg-darker transition-colors duration-300">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <h3 class="font-heading text-3xl lg:text-4xl font-bold text-dark dark:text-copper uppercase tracking-wide transition-colors" data-i18n="eq_title">Thiết Bị Cơ Khí</h3>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div data-aos="fade-up" data-aos-delay="100">
+        <i class="fa-solid fa-gears text-5xl text-copper mb-4"></i>
+        <h4 class="font-heading font-bold text-dark dark:text-white mb-2 uppercase text-sm tracking-wider transition-colors" data-i18n="eq_1">Cắt Laser Ống</h4>
+        <p class="text-gray-600 dark:text-gray-500 text-xs transition-colors">ULT 6024 | 3,000w</p>
+      </div>
+      <div data-aos="fade-up" data-aos-delay="200">
+        <i class="fa-solid fa-hammer text-5xl text-copper mb-4"></i>
+        <h4 class="font-heading font-bold text-dark dark:text-white mb-2 uppercase text-sm tracking-wider transition-colors" data-i18n="eq_2">Cắt Laser Tấm</h4>
+        <p class="text-gray-600 dark:text-gray-500 text-xs transition-colors">ULF 6022 | 6,000w</p>
+      </div>
+      <div data-aos="fade-up" data-aos-delay="300">
+        <i class="fa-solid fa-bolt text-5xl text-copper mb-4"></i>
+        <h4 class="font-heading font-bold text-dark dark:text-white mb-2 uppercase text-sm tracking-wider transition-colors" data-i18n="eq_3">Máy Hàn Laser</h4>
+        <p class="text-gray-600 dark:text-gray-500 text-xs transition-colors">FLW3,000 | 3,000w</p>
+      </div>
+      <div data-aos="fade-up" data-aos-delay="400">
+        <i class="fa-solid fa-helmet-safety text-5xl text-copper mb-4"></i>
+        <h4 class="font-heading font-bold text-dark dark:text-white mb-2 uppercase text-sm tracking-wider transition-colors" data-i18n="eq_4">Hàn MIG MAG</h4>
+        <p class="text-gray-600 dark:text-gray-500 text-xs transition-colors">GYS 400T</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact-us" class="py-24 bg-gray-50 dark:bg-dark transition-colors duration-300">
+  <div class="container mx-auto px-6">
+    <div class="mb-12" data-aos="fade-up">
+      <h2 class="font-heading text-gray-500 font-medium uppercase tracking-widest text-xs mb-2" data-i18n="contact_tag">CONTACT</h2>
+      <h3 class="font-heading text-3xl lg:text-4xl font-bold text-copper uppercase tracking-wide" data-i18n="contact_title">Contact Us</h3>
+    </div>
+
+    <div class="flex flex-col lg:flex-row gap-10">
+      <div class="w-full lg:w-1/2 min-h-[350px] relative border border-gray-300 dark:border-gray-800 transition-colors">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3725.292994966348!2d106.32170361540136!3d20.93987829480608!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31359b48641496a9%3A0x7df61e389df05b55!2zVsWpIEjhu7F1LCBUaGFuaCBCw6xuaCwgSOG6o2kgRMawxqFuZywgVmnhu4d0IE5hbQ!5e0!3m2!1svi!2s!4v1710220000000!5m2!1svi!2s" width="100%" height="100%" style="border:0; position:absolute; top:0; left:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="filter grayscale opacity-80 dark:opacity-70 hover:grayscale-0 hover:opacity-100 transition duration-700"></iframe>
+      </div>
+
+      <div class="w-full lg:w-1/2" data-aos="fade-left">
+        <form id="contactForm" class="space-y-4">
+          <input type="hidden" name="_captcha" value="false">
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input type="text" name="firstName" data-i18n="ph_fname" placeholder="Họ" required class="w-full px-4 py-3 bg-transparent border border-gray-300 dark:border-gray-700 focus:border-copper dark:focus:border-copper focus:ring-0 text-gray-800 dark:text-white text-sm outline-none transition-colors placeholder-gray-400 dark:placeholder-gray-600">
+            <input type="text" name="lastName" data-i18n="ph_lname" placeholder="Tên" class="w-full px-4 py-3 bg-transparent border border-gray-300 dark:border-gray-700 focus:border-copper dark:focus:border-copper focus:ring-0 text-gray-800 dark:text-white text-sm outline-none transition-colors placeholder-gray-400 dark:placeholder-gray-600">
+          </div>
+
+          <input type="email" name="email" data-i18n="ph_email" placeholder="Email" required class="w-full px-4 py-3 bg-transparent border border-gray-300 dark:border-gray-700 focus:border-copper dark:focus:border-copper focus:ring-0 text-gray-800 dark:text-white text-sm outline-none transition-colors placeholder-gray-400 dark:placeholder-gray-600">
+
+          <textarea name="message" data-i18n="ph_msg" placeholder="Nội dung lời nhắn..." rows="5" required class="w-full px-4 py-3 bg-transparent border border-gray-300 dark:border-gray-700 focus:border-copper dark:focus:border-copper focus:ring-0 text-gray-800 dark:text-white text-sm outline-none transition-colors placeholder-gray-400 dark:placeholder-gray-600"></textarea>
+
+          <div id="formResult" class="hidden mt-4 p-3 text-center font-bold text-sm"></div>
+
+          <button type="submit" id="submitBtn" class="w-full bg-copper text-white dark:text-dark font-heading font-bold py-4 uppercase tracking-widest hover:bg-dark dark:hover:bg-white transition text-sm mt-2">
+            <span id="btnText" data-i18n="btn_submit">Gửi Yêu Cầu</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-white dark:bg-darker pt-16 pb-8 border-t border-gray-200 dark:border-gray-800 transition-colors duration-300">
+  <div class="container mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-gray-200 dark:border-gray-800 pb-12 transition-colors">
+      <div>
+        <div class="font-heading text-4xl font-bold tracking-widest text-copper flex flex-col mb-4 leading-none cursor-pointer" onclick="window.scrollTo(0,0)">
+          KOSUMI
+          <span class="text-dark dark:text-white text-lg tracking-normal uppercase mt-1 transition-colors">JSC</span>
+        </div>
+        <p class="text-sm text-gray-600 dark:text-gray-500 mb-6 transition-colors" data-i18n="footer_desc">Mục tiêu đem lại cho khách hàng những sản phẩm và dịch vụ tốt nhất, hướng tới sự phát triển bền vững.</p>
+        <p class="text-sm text-gray-600 dark:text-gray-500 mb-4 transition-colors"><strong class="text-gray-800 dark:text-gray-300 transition-colors" data-i18n="ft_mst">MST:</strong> 0801443324</p>
+        <div class="flex space-x-4 text-copper text-lg">
+          <a href="#" class="hover:text-dark dark:hover:text-white transition"><i class="fa-solid fa-at"></i></a>
+          <a href="#" class="hover:text-dark dark:hover:text-white transition"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="hover:text-dark dark:hover:text-white transition"><i class="fa-brands fa-facebook"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-dark dark:text-white mb-6 uppercase tracking-widest text-sm transition-colors" data-i18n="footer_contact">Thông Tin Liên Hệ</h4>
+        <ul class="space-y-4 text-sm text-gray-600 dark:text-gray-400 transition-colors">
+          <li class="flex items-start"><i class="fa-solid fa-location-dot text-copper mt-1 mr-3"></i> <span><strong class="text-gray-800 dark:text-gray-300 transition-colors" data-i18n="ft_vp">VP:</strong> <span data-i18n="top_address">57A/15/160 Vũ Hựu, TP. Hải Dương.</span></span></li>
+          <li class="flex items-start"><i class="fa-solid fa-industry text-copper mt-1 mr-3"></i> <span><strong class="text-gray-800 dark:text-gray-300 transition-colors" data-i18n="ft_nm">NM:</strong> <span data-i18n="ft_nma">Cầu Di Linh, Xã Tân An, TP. Hải Phòng.</span></span></li>
+          <li class="flex items-center"><i class="fa-solid fa-phone text-copper mr-3"></i> <span class="text-gray-800 dark:text-gray-300 font-bold text-base transition-colors">0865 039 882</span></li>
+          <li class="flex items-center"><i class="fa-solid fa-envelope text-copper mr-3"></i> <span>kosumijsc@gmail.com</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-dark dark:text-white mb-6 uppercase tracking-widest text-sm transition-colors" data-i18n="footer_links">Liên Kết Nhanh</h4>
+        <div class="flex flex-col space-y-3">
+          <a href="#about" class="text-sm text-gray-600 dark:text-gray-400 hover:text-copper transition flex items-center"><i class="fa-solid fa-angle-right text-copper text-xs mr-2"></i> <span data-i18n="nav_about">Giới thiệu</span></a>
+          <a href="#services" class="text-sm text-gray-600 dark:text-gray-400 hover:text-copper transition flex items-center"><i class="fa-solid fa-angle-right text-copper text-xs mr-2"></i> <span data-i18n="nav_services">Dịch vụ</span></a>
+          <a href="#team" class="text-sm text-gray-600 dark:text-gray-400 hover:text-copper transition flex items-center"><i class="fa-solid fa-angle-right text-copper text-xs mr-2"></i> <span data-i18n="nav_team">Đội ngũ</span></a>
+          <a href="#gallery" class="text-sm text-gray-600 dark:text-gray-400 hover:text-copper transition flex items-center"><i class="fa-solid fa-angle-right text-copper text-xs mr-2"></i> <span data-i18n="nav_gallery">Dự án</span></a>
+          <a href="#equipment" class="text-sm text-gray-600 dark:text-gray-400 hover:text-copper transition flex items-center"><i class="fa-solid fa-angle-right text-copper text-xs mr-2"></i> <span data-i18n="nav_equipment">Máy móc</span></a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-dark dark:text-white mb-6 uppercase tracking-widest text-sm transition-colors" data-i18n="footer_time_social">Giờ Làm Việc</h4>
+        <div class="text-sm text-gray-600 dark:text-gray-400 transition-colors">
+          <p class="flex items-center mb-3"><i class="fa-regular fa-clock text-copper mr-3"></i> <span data-i18n="top_time">Thứ 2 - Thứ 7: 8:00 - 17:00</span></p>
+          <p class="flex items-center mb-6"><i class="fa-solid fa-calendar-xmark text-copper mr-3"></i> <span data-i18n="ft_closed">Chủ nhật: Nghỉ</span></p>
+        </div>
+        <h4 class="font-bold text-dark dark:text-white mb-4 uppercase tracking-widest text-sm transition-colors">ZALO / WECHAT</h4>
+        <div class="flex space-x-3">
+          <a href="#" class="w-10 h-10 bg-gray-100 dark:bg-card border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:border-copper hover:text-copper transition rounded-sm"><strong class="text-sm font-heading">ZL</strong></a>
+          <a href="#" class="w-10 h-10 bg-gray-100 dark:bg-card border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:border-copper hover:text-copper transition rounded-sm"><i class="fa-brands fa-weixin"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-between items-center mt-6 text-xs text-gray-500 dark:text-gray-600 transition-colors">
+      <p>© 2025 KOSUMI., JSC. All Rights Reserved.</p>
+      <p>Advanced Engineering & Fabrication</p>
+    </div>
+  </div>
+</footer>
+
+<button id="scrollToTopBtn" class="fixed bottom-8 right-8 bg-copper text-white dark:text-dark w-12 h-12 rounded-full flex items-center justify-center text-xl shadow-2xl opacity-0 invisible transition-all duration-300 z-50 hover:bg-dark dark:hover:bg-white hover:scale-110">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="./assets/js/index.js"></script>
+</body>
+</html>
